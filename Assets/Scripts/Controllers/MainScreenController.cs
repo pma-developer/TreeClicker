@@ -4,17 +4,19 @@ namespace Controllers
 {
     public class MainScreenController : IDisposable
     {
-        private readonly IDisposable _logsSubscription;
+        private readonly CompositeDisposable _subscriptions = new();
 
-        public MainScreenController(MainScreenView view, PlayerResourcesData resources)
+        public MainScreenController(MainScreenView view, PlayerResourcesData resources, InventoryData inventory, ItemsConfig itemsConfig)
         {
-            _logsSubscription = resources.Logs.Subscribe(logs =>
-                view.SetProgress(logs, resources.LogGoal, resources.GoalReached));
+            resources.Logs.Subscribe(logs =>
+                view.SetProgress(logs, resources.LogGoal, resources.GoalReached)).AddTo(_subscriptions);
+            inventory.LatestDrop.Subscribe(id =>
+                view.SetLatestDrop(id.HasValue ? itemsConfig.GetItem(id.Value) : null)).AddTo(_subscriptions);
         }
 
         public void Dispose()
         {
-            _logsSubscription.Dispose();
+            _subscriptions.Dispose();
         }
     }
 }

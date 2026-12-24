@@ -14,8 +14,9 @@ public class AppStarter : MonoBehaviour
     private void Awake()
     {
         var resources = new PlayerResourcesData(_gameConfig.LogGoal);
-        new GameController(_treeView, _mainScreenView, resources).AddTo(_controllers);
-        new MainScreenController(_mainScreenView, resources).AddTo(_controllers);
+        var inventory = new InventoryData();
+        new GameController(_treeView, _mainScreenView, resources, inventory, _gameConfig).AddTo(_controllers);
+        new MainScreenController(_mainScreenView, resources, inventory, _gameConfig.Items).AddTo(_controllers);
     }
 
     private void OnDestroy()

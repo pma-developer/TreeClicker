@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class MainScreenView : MonoBehaviour
 {
     [SerializeField] private TMP_Text _logsText;
+    [SerializeField] private TMP_Text _latestDropText;
     [SerializeField] private Button _playAgainButton;
 
     public event Action PlayAgainClicked;
@@ -23,6 +24,11 @@ public class MainScreenView : MonoBehaviour
     private void OnPlayAgainClicked()
     {
         PlayAgainClicked?.Invoke();
+    }
+
+    public void SetLatestDrop(ItemConfig item)
+    {
+        _latestDropText.text = item == null ? string.Empty : $"{item.Rarity} {item.DisplayName} found!";
     }
 
     public void SetProgress(int logs, int goal, bool goalReached)

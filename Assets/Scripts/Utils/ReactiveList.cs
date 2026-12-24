@@ -24,6 +24,12 @@ namespace Utils
             }
         }
 
+        public int? IndexOf(T item)
+        {
+            int index = _items.IndexOf(item);
+            return index >= 0 ? index : null;
+        }
+
         public void Add(T item)
         {
             _items.Add(item);
