@@ -1,22 +1,33 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class MainScreenView : MonoBehaviour, IPointerClickHandler
+public class MainScreenView : MonoBehaviour
 {
     [SerializeField] private TMP_Text _logsText;
+    [SerializeField] private Button _playAgainButton;
 
-    public event Action TreeClicked;
+    public event Action PlayAgainClicked;
 
-    public void OnPointerClick(PointerEventData eventData)
+    private void OnEnable()
     {
-        if (eventData.button == PointerEventData.InputButton.Left)
-            TreeClicked?.Invoke();
+        _playAgainButton.onClick.AddListener(OnPlayAgainClicked);
     }
 
-    public void SetLogs(int logs)
+    private void OnDisable()
     {
-        _logsText.text = $"{logs} / 500 <sprite=\"logs\" index=0>";
+        _playAgainButton.onClick.RemoveListener(OnPlayAgainClicked);
+    }
+
+    private void OnPlayAgainClicked()
+    {
+        PlayAgainClicked?.Invoke();
+    }
+
+    public void SetProgress(int logs, int goal, bool goalReached)
+    {
+        _playAgainButton.gameObject.SetActive(goalReached);
+        _logsText.text = $"{logs} / {goal} <sprite=\"logs\" index=0>";
     }
 }
