@@ -8,6 +8,8 @@ public class InventoryData
     public readonly ReactiveList<ItemId?> Items = new();
     public readonly ReactiveProperty<ItemId?> LatestDrop = new();
 
+    public readonly ReactiveProperty<int?> SelectedSlot = new();
+
     public bool IsFull => !Items.IndexOf(null).HasValue;
 
     public InventoryData()
@@ -26,8 +28,16 @@ public class InventoryData
         return true;
     }
 
+    public void SelectSlot(int index)
+    {
+        SelectedSlot.Value = Items[index].HasValue ? index : null;
+    }
+
+    public void ClearSelection() => SelectedSlot.Value = null;
+
     public void Reset()
     {
+        ClearSelection();
         for (int i = 0; i < Items.Count; i++)
             Items[i] = null;
 
