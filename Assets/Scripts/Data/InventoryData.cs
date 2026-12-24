@@ -1,9 +1,8 @@
-
-using Data;
+using Utils;
 
 public class InventoryData
 {
-    public ReactiveList<ItemModel> Items;
+    public ReactiveList<ItemConfig> Items = new();
 
     public void Initialize()
     {
