@@ -1,7 +1,19 @@
+using Controllers;
 using UnityEngine;
 
 public class AppStarter : MonoBehaviour
 {
-    // Contains [SerializeField] references to all views
-    // binds views and data to controllers, initializes data with configs
+    [SerializeField] private MainScreenView _mainScreenView;
+
+    private MainScreenController _mainScreenController;
+
+    private void Awake()
+    {
+        _mainScreenController = new MainScreenController(_mainScreenView, new PlayerResourcesData());
+    }
+
+    private void OnDestroy()
+    {
+        _mainScreenController?.Dispose();
+    }
 }
