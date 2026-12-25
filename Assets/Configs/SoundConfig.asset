@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d22312b3450492091724ebd79cf3bdd, type: 3}
+  m_Name: SoundConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptableObjects.SoundConfig
+  _volume: 0.75
+  _entries:
+  - Type: 0
+    Volume: 0.65
+    Clips:
+    - {fileID: 8300000, guid: 0bc323fac5e04e268f90946e366e606a, type: 3}
+    - {fileID: 8300000, guid: 968166ac674f43d08f7e9d5b64989277, type: 3}
+    - {fileID: 8300000, guid: e7797b1ddff846f0ade507f52ead1e0b, type: 3}
+  - Type: 1
+    Volume: 0.43
+    Clips:
+    - {fileID: 8300000, guid: 57a252e4f28a4856834ab4213a693200, type: 3}
+  - Type: 2
+    Volume: 0.3
+    Clips:
+    - {fileID: 8300000, guid: 57a252e4f28a4856834ab4213a693200, type: 3}
+  - Type: 3
+    Volume: 0.8
+    Clips:
+    - {fileID: 8300000, guid: c10a0c76919b45f082e4fb239c308f05, type: 3}
+  - Type: 4
+    Volume: 0.38
+    Clips:
+    - {fileID: 8300000, guid: 71ead4720db54284a73709db2238571b, type: 3}
+  - Type: 5
+    Volume: 0.5
+    Clips:
+    - {fileID: 8300000, guid: 0eaf85e202374e96ab5f6b13c34f83fd, type: 3}
+  - Type: 6
+    Volume: 0.7
+    Clips:
+    - {fileID: 8300000, guid: 607175766c0e48ee865f9b6738229ff6, type: 3}

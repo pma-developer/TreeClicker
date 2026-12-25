@@ -8,6 +8,8 @@ public class CollectionPopupView : MonoBehaviour
     [SerializeField] private ScrollRect _scrollRect;
     [SerializeField] private CollectionItemView _itemPrefab;
 
+    public event System.Action Closed;
+
     public void AddItem(ItemConfig item)
     {
         Instantiate(_itemPrefab, _scrollRect.content).SetItem(item);
@@ -32,5 +34,9 @@ public class CollectionPopupView : MonoBehaviour
         _scrollRect.content.anchoredPosition = Vector2.zero;
     }
 
-    private void Close() => gameObject.SetActive(false);
+    private void Close()
+    {
+        Closed?.Invoke();
+        gameObject.SetActive(false);
+    }
 }
