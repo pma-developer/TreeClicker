@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Utils;
 
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class InventoryDetailsView : MonoBehaviour
@@ -13,13 +14,8 @@ public class InventoryDetailsView : MonoBehaviour
             return;
         }
 
-        string bonus = string.Empty;
-        if (item.LogsPerClickBonus != 0)
-            bonus += $"Logs per click +{item.LogsPerClickBonus}\n";
-        if (item.DropChanceBonus != 0)
-            bonus += $"Drop chance +{item.DropChanceBonus}%\n";
-
-        label.text = $"<b>{item.DisplayName}</b>\n{item.Rarity}\n\n{bonus}\nSell price {item.SellPrice} logs";
+        string bonus = TextUtils.FormatItemBonus(item);
+        label.text = $"<b>{item.DisplayName}</b>\n{item.Rarity}\n\n{bonus}\n\nSell price {item.SellPrice} logs";
         if (inventoryFull)
             label.text += "\n\nFree an inventory slot first.";
     }

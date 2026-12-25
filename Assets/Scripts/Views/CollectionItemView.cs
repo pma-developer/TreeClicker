@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 public class CollectionItemView : MonoBehaviour
 {
@@ -23,13 +24,7 @@ public class CollectionItemView : MonoBehaviour
             _ => Color.black
         };
 
-        string bonus = string.Empty;
-        if (item.LogsPerClickBonus != 0)
-            bonus = item.LogsPerClickBonus == 1 ? "+1 log per click" : $"+{item.LogsPerClickBonus} logs per click";
-        if (item.DropChanceBonus != 0)
-            bonus += $"\n+{item.DropChanceBonus}% drop chance";
-
-        _bonus.text = bonus.TrimStart();
+        _bonus.text = TextUtils.FormatItemBonus(item);
         _sellPrice.text = $"Sell price\n{item.SellPrice} logs";
     }
 }
