@@ -9,6 +9,7 @@ public class MainScreenView : MonoBehaviour
     [SerializeField] private TMP_Text _latestDropText;
     [SerializeField] private Button _playAgainButton;
     [SerializeField] private Button _inventoryButton;
+    [SerializeField] private Button _collectionButton;
 
     private string _stats;
     private string _latestDrop;
@@ -16,17 +17,20 @@ public class MainScreenView : MonoBehaviour
 
     public event Action PlayAgainClicked;
     public event Action InventoryClicked;
+    public event Action CollectionClicked;
 
     private void OnEnable()
     {
         _playAgainButton.onClick.AddListener(OnPlayAgainClicked);
         _inventoryButton.onClick.AddListener(OnInventoryClicked);
+        _collectionButton.onClick.AddListener(OnCollectionClicked);
     }
 
     private void OnDisable()
     {
         _playAgainButton.onClick.RemoveListener(OnPlayAgainClicked);
         _inventoryButton.onClick.RemoveListener(OnInventoryClicked);
+        _collectionButton.onClick.RemoveListener(OnCollectionClicked);
     }
 
     private void OnPlayAgainClicked()
@@ -37,6 +41,11 @@ public class MainScreenView : MonoBehaviour
     private void OnInventoryClicked()
     {
         InventoryClicked?.Invoke();
+    }
+
+    private void OnCollectionClicked()
+    {
+        CollectionClicked?.Invoke();
     }
 
     public void SetStats(int logsPerClick, int dropChance)
