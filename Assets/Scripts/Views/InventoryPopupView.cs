@@ -86,7 +86,7 @@ public class InventoryPopupView : MonoBehaviour
         _equipButton.interactable = canMove;
         _sellLabel.text = item == null ? "Sell" : $"Sell {item.SellPrice} {TextUtils.LogSprite}";
         _sellButton.interactable = item != null;
-        _details.SetItem(item, equipped && !canMove);
+        _details.SetItem(item);
     }
 
     public void SetSellAll(bool hasItems, int payout)

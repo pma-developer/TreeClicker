@@ -8,7 +8,7 @@ public class InventoryDetailsView : MonoBehaviour
 {
     [SerializeField] private Image _icon;
 
-    public void SetItem(ItemConfig item, bool inventoryFull)
+    public void SetItem(ItemConfig item)
     {
         var label = GetComponent<TextMeshProUGUI>();
         _icon.sprite = item?.Icon;
@@ -21,7 +21,5 @@ public class InventoryDetailsView : MonoBehaviour
 
         string bonus = TextUtils.FormatItemBonus(item);
         label.text = $"<b>{item.DisplayName}</b>\n{TextUtils.FormatRarity(item.Rarity)}\n\n{bonus}";
-        if (inventoryFull)
-            label.text += "\n\nFree an inventory slot first.";
     }
 }
