@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 [RequireComponent(typeof(Outline))]
 public class InventorySlotView : MonoBehaviour, IPointerClickHandler
@@ -33,8 +34,8 @@ public class InventorySlotView : MonoBehaviour, IPointerClickHandler
     {
         _icon.sprite = item?.Icon;
         _icon.enabled = _icon.sprite != null;
-        _label.rectTransform.offsetMin = new Vector2(_icon.enabled ? 34 : 0, 0);
-
-        _label.text = item == null ? string.Empty : $"{item.DisplayName}\n{item.Rarity}";
+        _label.text = item?.Rarity.ToString() ?? string.Empty;
+        if (item != null)
+            _label.color = item.Rarity.LabelColor();
     }
 }

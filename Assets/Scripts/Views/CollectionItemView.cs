@@ -17,12 +17,7 @@ public class CollectionItemView : MonoBehaviour
         _icon.enabled = item.Icon != null;
         _name.text = item.DisplayName;
         _rarity.text = item.Rarity.ToString();
-        _rarity.color = item.Rarity switch
-        {
-            Rarity.Common => new Color(0.42f, 0.42f, 0.42f),
-            Rarity.Rare => new Color(0.22f, 0.22f, 0.22f),
-            _ => Color.black
-        };
+        _rarity.color = item.Rarity.LabelColor();
 
         _bonus.text = TextUtils.FormatItemBonus(item);
         _sellPrice.text = $"Sell price\n{item.SellPrice} logs";

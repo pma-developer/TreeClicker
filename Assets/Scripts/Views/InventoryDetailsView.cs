@@ -15,7 +15,8 @@ public class InventoryDetailsView : MonoBehaviour
         }
 
         string bonus = TextUtils.FormatItemBonus(item);
-        label.text = $"<b>{item.DisplayName}</b>\n{item.Rarity}\n\n{bonus}\n\nSell price {item.SellPrice} logs";
+        string color = ColorUtility.ToHtmlStringRGB(item.Rarity.LabelColor());
+        label.text = $"<b>{item.DisplayName}</b>\n<color=#{color}>{item.Rarity}</color>\n\n{bonus}\n\nSell price {item.SellPrice} logs";
         if (inventoryFull)
             label.text += "\n\nFree an inventory slot first.";
     }
