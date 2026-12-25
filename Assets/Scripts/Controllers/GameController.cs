@@ -59,9 +59,7 @@ namespace Controllers
                 return;
 
             var id = _config.Items.GetRandomItemId(_config.RollRarity());
-
-            if (_inventory.TryAddItem(id))
-                _inventory.LatestDrop.Value = id;
+            _inventory.AddDrop(id);
         }
 
         private void PlayAgain()

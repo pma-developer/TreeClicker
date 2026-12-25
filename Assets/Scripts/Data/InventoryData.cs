@@ -1,3 +1,4 @@
+﻿using System;
 using Data;
 using Utils;
 
@@ -5,8 +6,9 @@ public class InventoryData
 {
     public readonly ReactiveList<ItemId?> Items = new();
     public readonly ReactiveList<ItemId?> Equipment = new();
-    public readonly ReactiveProperty<ItemId?> LatestDrop = new();
     public readonly ReactiveProperty<(int Index, bool Equipped)?> SelectedSlot = new();
+
+    public event Action<ItemId> ItemDropped;
 
     public bool IsFull => !Items.IndexOf(null).HasValue;
     public bool IsEquipped => SelectedSlot.Value?.Equipped == true;
@@ -33,7 +35,11 @@ public class InventoryData
             Equipment.Add(null);
     }
 
-    public bool TryAddItem(ItemId id) => TryAdd(Items, id);
+    public void AddDrop(ItemId id)
+    {
+        if (TryAdd(Items, id))
+            ItemDropped?.Invoke(id);
+    }
 
     private static bool TryAdd(ReactiveList<ItemId?> slots, ItemId id)
     {
@@ -90,7 +96,5 @@ public class InventoryData
         ClearItems();
         for (int i = 0; i < Equipment.Count; i++)
             Equipment[i] = null;
-
-        LatestDrop.Value = null;
     }
 }

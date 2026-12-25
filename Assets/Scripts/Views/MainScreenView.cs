@@ -6,14 +6,10 @@ using UnityEngine.UI;
 public class MainScreenView : MonoBehaviour
 {
     [SerializeField] private TMP_Text _logsText;
-    [SerializeField] private TMP_Text _latestDropText;
+    [SerializeField] private TMP_Text _statsText;
     [SerializeField] private Button _playAgainButton;
     [SerializeField] private Button _inventoryButton;
     [SerializeField] private Button _collectionButton;
-
-    private string _stats;
-    private string _latestDrop;
-    private bool _inventoryFull;
 
     public event Action PlayAgainClicked;
     public event Action InventoryClicked;
@@ -50,26 +46,7 @@ public class MainScreenView : MonoBehaviour
 
     public void SetStats(int logsPerClick, int dropChance)
     {
-        _stats = $"Logs per click {logsPerClick}     Drop chance {dropChance}%";
-        UpdateStatus();
-    }
-
-    public void SetInventoryFull(bool full)
-    {
-        _inventoryFull = full;
-        UpdateStatus();
-    }
-
-    public void SetLatestDrop(ItemConfig item)
-    {
-        _latestDrop = item == null ? string.Empty : $"{item.Rarity} {item.DisplayName} found!";
-        UpdateStatus();
-    }
-
-    private void UpdateStatus()
-    {
-        string warning = _inventoryFull ? "Inventory full — free a slot to resume drops." : string.Empty;
-        _latestDropText.text = $"{warning}\n{_stats}\n{_latestDrop}";
+        _statsText.text = $"Logs per click {logsPerClick}     Drop chance {dropChance}%";
     }
 
     public void SetProgress(int logs, int goal, bool goalReached)

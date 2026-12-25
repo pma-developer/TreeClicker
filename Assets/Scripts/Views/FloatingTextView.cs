@@ -4,12 +4,22 @@ using UnityEngine;
 
 public class FloatingTextView : MonoBehaviour
 {
-    private readonly Stack<TMP_Text> _available = new();
-    private TMP_Text _template;
+    [SerializeField] private TMP_Text _textPrefab;
+    [SerializeField] private RectTransform _warningSpawn;
+    [SerializeField] private RectTransform _notificationSpawn;
+    [SerializeField] private float _notificationFontSize = 19f;
 
-    private void Awake()
+    private readonly Stack<TMP_Text> _available = new();
+
+    public TMP_Text CreateWarning() => CreateLabel(_warningSpawn);
+    public TMP_Text CreateNotification() => CreateLabel(_notificationSpawn);
+
+    private TMP_Text CreateLabel(RectTransform spawn)
     {
-        _template = GetComponentInChildren<TMP_Text>(true);
+        var label = Instantiate(_textPrefab, spawn);
+        label.rectTransform.sizeDelta = spawn.rect.size;
+        label.fontSize = _notificationFontSize;
+        return label;
     }
 
     public TMP_Text Show(string text, Vector2 screenPosition)
@@ -17,7 +27,7 @@ public class FloatingTextView : MonoBehaviour
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             (RectTransform)transform, screenPosition, null, out var position);
 
-        var label = _available.Count > 0 ? _available.Pop() : Instantiate(_template, transform);
+        var label = _available.Count > 0 ? _available.Pop() : Instantiate(_textPrefab, transform);
         label.rectTransform.anchoredPosition = position + Vector2.up * 26f;
         label.text = text;
         label.alpha = 1f;

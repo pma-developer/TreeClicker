@@ -13,12 +13,12 @@ public class InventoryPopupView : MonoBehaviour
     [SerializeField] private Button _equipButton;
     [SerializeField] private Button _sellButton;
     [SerializeField] private Button _sellAllButton;
+    [SerializeField] private InventoryDetailsView _details;
+    [SerializeField] private TMP_Text _equipLabel;
+    [SerializeField] private TMP_Text _sellAllLabel;
 
     private InventorySlotView[] _slots;
     private InventorySlotView[] _equipment;
-    private InventoryDetailsView _details;
-    private TMP_Text _equipLabel;
-    private TMP_Text _sellAllLabel;
 
     public event Action<int, bool> SlotClicked;
     public event Action Closed;
@@ -28,9 +28,6 @@ public class InventoryPopupView : MonoBehaviour
 
     public void Initialize(int slotCount, int equipmentCount)
     {
-        _details = GetComponentInChildren<InventoryDetailsView>(true);
-        _equipLabel = _equipButton.GetComponentInChildren<TMP_Text>(true);
-        _sellAllLabel = _sellAllButton.GetComponentInChildren<TMP_Text>(true);
         _slots = CreateSlots(_grid, slotCount, false);
         _equipment = CreateSlots(_equipmentGrid, equipmentCount, true);
     }
