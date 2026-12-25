@@ -11,19 +11,22 @@ namespace Controllers
         private readonly InventoryData _inventory;
         private readonly ItemsConfig _itemsConfig;
         private readonly PlayerResourcesData _resources;
+        private readonly GameController _game;
         private readonly CompositeDisposable _subscriptions = new();
 
         public InventoryPopupController(MainScreenView mainScreen, InventoryPopupView popup,
-            InventoryData inventory, ItemsConfig itemsConfig, PlayerResourcesData resources)
+            InventoryData inventory, ItemsConfig itemsConfig, PlayerResourcesData resources, GameController game)
         {
             _mainScreen = mainScreen;
             _popup = popup;
             _inventory = inventory;
             _itemsConfig = itemsConfig;
             _resources = resources;
+            _game = game;
 
             popup.Initialize(inventory.Items.Count, inventory.Equipment.Count);
-            mainScreen.InventoryClicked += Open;
+            mainScreen.InventoryClicked += popup.Open;
+            game.GameRestart += popup.Close;
             popup.SlotClicked += inventory.SelectSlot;
             popup.Closed += inventory.ClearSelection;
             popup.EquipClicked += inventory.MoveSelected;
@@ -33,17 +36,6 @@ namespace Controllers
             inventory.Items.Subscribe(_ => RefreshItems()).AddTo(_subscriptions);
             inventory.Equipment.Subscribe(_ => RefreshEquipment()).AddTo(_subscriptions);
             inventory.SelectedSlot.Subscribe(_ => RefreshSelection()).AddTo(_subscriptions);
-            resources.Logs.Subscribe(_ =>
-            {
-                if (resources.GoalReached)
-                    popup.Close();
-            }).AddTo(_subscriptions);
-        }
-
-        private void Open()
-        {
-            if (!_resources.GoalReached)
-                _popup.Open();
         }
 
         private ItemConfig GetItem(ItemId? id) => id.HasValue ? _itemsConfig.GetItem(id.Value) : null;
@@ -91,7 +83,8 @@ namespace Controllers
 
         public void Dispose()
         {
-            _mainScreen.InventoryClicked -= Open;
+            _mainScreen.InventoryClicked -= _popup.Open;
+            _game.GameRestart -= _popup.Close;
             _popup.SlotClicked -= _inventory.SelectSlot;
             _popup.Closed -= _inventory.ClearSelection;
             _popup.EquipClicked -= _inventory.MoveSelected;

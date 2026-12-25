@@ -14,6 +14,8 @@ namespace Controllers
         private readonly GameConfig _config;
         private readonly IDisposable _equipmentSubscription;
 
+        public event System.Action GameRestart;
+
         public GameController(TreeView treeView, MainScreenView mainScreenView, PlayerResourcesData resources,
             InventoryData inventory, GameConfig config)
         {
@@ -40,17 +42,13 @@ namespace Controllers
             });
 
             _treeView.Clicked += ChopTree;
-            _mainScreenView.PlayAgainClicked += PlayAgain;
+            _mainScreenView.PlayAgainClicked += Restart;
         }
 
         private void ChopTree(Vector2 _)
         {
-            if (_resources.GoalReached)
-                return;
-
             _resources.Logs.Value += _resources.Stats.Value.LogsPerClick;
-            if (!_resources.GoalReached)
-                RollItemDrop();
+            RollItemDrop();
         }
 
         private void RollItemDrop()
@@ -62,17 +60,18 @@ namespace Controllers
             _inventory.AddDrop(id);
         }
 
-        private void PlayAgain()
+        private void Restart()
         {
             _inventory.Reset();
             _resources.Logs.Value = 0;
+            GameRestart?.Invoke();
         }
 
         public void Dispose()
         {
             _equipmentSubscription.Dispose();
             _treeView.Clicked -= ChopTree;
-            _mainScreenView.PlayAgainClicked -= PlayAgain;
+            _mainScreenView.PlayAgainClicked -= Restart;
         }
     }
 }

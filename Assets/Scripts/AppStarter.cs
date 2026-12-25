@@ -20,12 +20,13 @@ public class AppStarter : MonoBehaviour
         var inventory = new InventoryData();
         var floatingText = new FloatingTextController(_floatingTextView);
         floatingText.AddTo(_controllers);
-        new GameController(_treeView, _mainScreenView, resources, inventory, _gameConfig).AddTo(_controllers);
-        new InventoryPopupController(_mainScreenView, _inventoryPopupView, inventory, _gameConfig.Items, resources).AddTo(_controllers);
-        new CollectionPopupController(_mainScreenView, _collectionPopupView, _gameConfig.Items).AddTo(_controllers);
-        new MainScreenController(_mainScreenView, _treeView, resources, inventory, _gameConfig.Items, floatingText)
+        var game = new GameController(_treeView, _mainScreenView, resources, inventory, _gameConfig);
+        game.AddTo(_controllers);
+        new InventoryPopupController(_mainScreenView, _inventoryPopupView, inventory, _gameConfig.Items, resources, game)
             .AddTo(_controllers);
-        
+        new CollectionPopupController(_mainScreenView, _collectionPopupView, _gameConfig.Items).AddTo(_controllers);
+        new MainScreenController(_mainScreenView, _treeView, resources, inventory, _gameConfig.Items, floatingText, game)
+            .AddTo(_controllers);
     }
 
     private void OnDestroy()

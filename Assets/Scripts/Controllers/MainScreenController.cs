@@ -6,7 +6,7 @@ namespace Controllers
 {
     public class MainScreenController : IDisposable
     {
-        private readonly MainScreenView _view;
+        private readonly GameController _game;
         private readonly TreeView _tree;
         private readonly PlayerResourcesData _resources;
         private readonly InventoryData _inventory;
@@ -15,9 +15,9 @@ namespace Controllers
         private readonly CompositeDisposable _subscriptions = new();
 
         public MainScreenController(MainScreenView view, TreeView tree, PlayerResourcesData resources,
-            InventoryData inventory, ItemsConfig itemsConfig, FloatingTextController floatingText)
+            InventoryData inventory, ItemsConfig itemsConfig, FloatingTextController floatingText, GameController game)
         {
-            _view = view;
+            _game = game;
             _tree = tree;
             _resources = resources;
             _inventory = inventory;
@@ -26,7 +26,7 @@ namespace Controllers
 
             tree.Clicked += ShowLogs;
             inventory.ItemDropped += ShowDrop;
-            view.PlayAgainClicked += floatingText.Clear;
+            game.GameRestart += floatingText.Clear;
 
             resources.Logs.Subscribe(logs =>
                 view.SetProgress(logs, resources.LogGoal, resources.GoalReached)).AddTo(_subscriptions);
@@ -39,8 +39,7 @@ namespace Controllers
 
         private void ShowLogs(Vector2 screenPosition)
         {
-            if (!_resources.GoalReached)
-                _floatingText.Show($"+{_resources.Stats.Value.LogsPerClick}", screenPosition);
+            _floatingText.Show($"+{_resources.Stats.Value.LogsPerClick}", screenPosition);
         }
 
         private void ShowDrop(ItemId id)
@@ -53,7 +52,7 @@ namespace Controllers
         {
             _tree.Clicked -= ShowLogs;
             _inventory.ItemDropped -= ShowDrop;
-            _view.PlayAgainClicked -= _floatingText.Clear;
+            _game.GameRestart -= _floatingText.Clear;
             _subscriptions.Dispose();
         }
     }
