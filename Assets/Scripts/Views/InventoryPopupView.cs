@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,57 +8,93 @@ public class InventoryPopupView : MonoBehaviour
     [SerializeField] private Button _closeButton;
     [SerializeField] private Button _backdropButton;
     [SerializeField] private Transform _grid;
+    [SerializeField] private Transform _equipmentGrid;
     [SerializeField] private InventorySlotView _slotPrefab;
+    [SerializeField] private Button _equipButton;
+    [SerializeField] private Button _sellButton;
+    [SerializeField] private Button _sellAllButton;
 
     private InventorySlotView[] _slots;
-
+    private InventorySlotView[] _equipment;
     private InventoryDetailsView _details;
+    private TMP_Text _equipLabel;
+    private TMP_Text _sellAllLabel;
 
-    public event Action<int> SlotClicked;
+    public event Action<int, bool> SlotClicked;
     public event Action Closed;
+    public event Action EquipClicked;
+    public event Action SellClicked;
+    public event Action SellAllClicked;
 
-    public void Initialize(int slotCount)
+    public void Initialize(int slotCount, int equipmentCount)
     {
         _details = GetComponentInChildren<InventoryDetailsView>(true);
-        _slots = new InventorySlotView[slotCount];
-        for (int i = 0; i < slotCount; i++)
+        _equipLabel = _equipButton.GetComponentInChildren<TMP_Text>(true);
+        _sellAllLabel = _sellAllButton.GetComponentInChildren<TMP_Text>(true);
+        _slots = CreateSlots(_grid, slotCount, false);
+        _equipment = CreateSlots(_equipmentGrid, equipmentCount, true);
+    }
+
+    private InventorySlotView[] CreateSlots(Transform parent, int count, bool equipped)
+    {
+        var slots = new InventorySlotView[count];
+        for (int i = 0; i < count; i++)
         {
-            _slots[i] = i < _grid.childCount
-                ? _grid.GetChild(i).GetComponent<InventorySlotView>()
-                : Instantiate(_slotPrefab, _grid);
-            _slots[i].Initialize(i, OnSlotClicked);
+            slots[i] = Instantiate(_slotPrefab, parent);
+            slots[i].Initialize(i, index => SlotClicked?.Invoke(index, equipped));
         }
+        return slots;
     }
 
     private void OnEnable()
     {
         _closeButton.onClick.AddListener(Close);
         _backdropButton.onClick.AddListener(Close);
+        _equipButton.onClick.AddListener(OnEquip);
+        _sellButton.onClick.AddListener(OnSell);
+        _sellAllButton.onClick.AddListener(OnSellAll);
     }
 
     private void OnDisable()
     {
         _closeButton.onClick.RemoveListener(Close);
         _backdropButton.onClick.RemoveListener(Close);
+        _equipButton.onClick.RemoveListener(OnEquip);
+        _sellButton.onClick.RemoveListener(OnSell);
+        _sellAllButton.onClick.RemoveListener(OnSellAll);
     }
+
+    private void OnEquip() => EquipClicked?.Invoke();
+    private void OnSell() => SellClicked?.Invoke();
+    private void OnSellAll() => SellAllClicked?.Invoke();
 
     public void Open() => gameObject.SetActive(true);
 
-    private void Close()
+    public void Close()
     {
         Closed?.Invoke();
         gameObject.SetActive(false);
     }
 
-    private void OnSlotClicked(int index) => SlotClicked?.Invoke(index);
-
-    public void SetSelection(int? index, ItemConfig item)
+    public void SetSelection(int? index, bool equipped, ItemConfig item, bool canMove)
     {
         for (int i = 0; i < _slots.Length; i++)
-            _slots[i].SetSelected(i == index);
+            _slots[i].SetSelected(!equipped && i == index);
+        for (int i = 0; i < _equipment.Length; i++)
+            _equipment[i].SetSelected(equipped && i == index);
 
-        _details.SetItem(item);
+        _equipLabel.text = equipped ? "Unequip" : "Equip";
+        _equipButton.interactable = canMove;
+        _sellButton.interactable = item != null;
+        _details.SetItem(item, equipped && !canMove);
+    }
+
+    public void SetSellAll(bool hasItems, int payout)
+    {
+        _sellAllButton.interactable = hasItems;
+        _sellAllLabel.text = $"Sell all   (+{payout} logs)";
     }
 
     public void SetItem(int index, ItemConfig item) => _slots[index].SetItem(item);
+    public void SetEquipment(int index, ItemConfig item) => _equipment[index].SetItem(item);
 }

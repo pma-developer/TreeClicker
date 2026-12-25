@@ -3,43 +3,93 @@ using Utils;
 
 public class InventoryData
 {
-    private const int Capacity = 12;
-
     public readonly ReactiveList<ItemId?> Items = new();
+    public readonly ReactiveList<ItemId?> Equipment = new();
     public readonly ReactiveProperty<ItemId?> LatestDrop = new();
-
-    public readonly ReactiveProperty<int?> SelectedSlot = new();
+    public readonly ReactiveProperty<(int Index, bool Equipped)?> SelectedSlot = new();
 
     public bool IsFull => !Items.IndexOf(null).HasValue;
+    public bool IsEquipped => SelectedSlot.Value?.Equipped == true;
+
+    public ItemId? SelectedItem
+    {
+        get
+        {
+            if (SelectedSlot.Value is not { } slot)
+                return null;
+
+            return slot.Equipped ? Equipment[slot.Index] : Items[slot.Index];
+        }
+    }
+
+    public bool CanMove => SelectedItem.HasValue &&
+        (IsEquipped ? !IsFull : Equipment.IndexOf(null).HasValue);
 
     public InventoryData()
     {
-        for (int i = 0; i < Capacity; i++)
+        for (int i = 0; i < GameConstants.InventorySlotCount; i++)
             Items.Add(null);
+        for (int i = 0; i < GameConstants.EquipmentSlotCount; i++)
+            Equipment.Add(null);
     }
 
-    public bool TryAddItem(ItemId id)
+    public bool TryAddItem(ItemId id) => TryAdd(Items, id);
+
+    private static bool TryAdd(ReactiveList<ItemId?> slots, ItemId id)
     {
-        int? slot = Items.IndexOf(null);
+        int? slot = slots.IndexOf(null);
         if (!slot.HasValue)
             return false;
 
-        Items[slot.Value] = id;
+        slots[slot.Value] = id;
         return true;
     }
 
-    public void SelectSlot(int index)
+    public void SelectSlot(int index, bool equipped)
     {
-        SelectedSlot.Value = Items[index].HasValue ? index : null;
+        var slots = equipped ? Equipment : Items;
+        SelectedSlot.Value = slots[index].HasValue ? (index, equipped) : null;
     }
 
     public void ClearSelection() => SelectedSlot.Value = null;
 
+    public void MoveSelected()
+    {
+        if (SelectedItem is not ItemId id)
+            return;
+
+        bool moved = IsEquipped ? TryAdd(Items, id) : TryAdd(Equipment, id);
+        if (moved)
+            RemoveSelected();
+    }
+
+    public void RemoveSelected()
+    {
+        if (SelectedSlot.Value is not { } slot)
+            return;
+
+        ClearSelection();
+        if (slot.Equipped)
+            Equipment[slot.Index] = null;
+        else
+            Items[slot.Index] = null;
+    }
+
+    public void ClearItems()
+    {
+        if (!IsEquipped)
+            ClearSelection();
+
+        for (int i = 0; i < Items.Count; i++)
+            Items[i] = null;
+    }
+
     public void Reset()
     {
         ClearSelection();
-        for (int i = 0; i < Items.Count; i++)
-            Items[i] = null;
+        ClearItems();
+        for (int i = 0; i < Equipment.Count; i++)
+            Equipment[i] = null;
 
         LatestDrop.Value = null;
     }

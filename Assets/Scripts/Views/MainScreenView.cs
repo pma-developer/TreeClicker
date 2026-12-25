@@ -10,6 +10,10 @@ public class MainScreenView : MonoBehaviour
     [SerializeField] private Button _playAgainButton;
     [SerializeField] private Button _inventoryButton;
 
+    private string _stats;
+    private string _latestDrop;
+    private bool _inventoryFull;
+
     public event Action PlayAgainClicked;
     public event Action InventoryClicked;
 
@@ -35,9 +39,28 @@ public class MainScreenView : MonoBehaviour
         InventoryClicked?.Invoke();
     }
 
+    public void SetStats(int logsPerClick, int dropChance)
+    {
+        _stats = $"Logs per click {logsPerClick}     Drop chance {dropChance}%";
+        UpdateStatus();
+    }
+
+    public void SetInventoryFull(bool full)
+    {
+        _inventoryFull = full;
+        UpdateStatus();
+    }
+
     public void SetLatestDrop(ItemConfig item)
     {
-        _latestDropText.text = item == null ? string.Empty : $"{item.Rarity} {item.DisplayName} found!";
+        _latestDrop = item == null ? string.Empty : $"{item.Rarity} {item.DisplayName} found!";
+        UpdateStatus();
+    }
+
+    private void UpdateStatus()
+    {
+        string warning = _inventoryFull ? "Inventory full — free a slot to resume drops." : string.Empty;
+        _latestDropText.text = $"{warning}\n{_stats}\n{_latestDrop}";
     }
 
     public void SetProgress(int logs, int goal, bool goalReached)
