@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 public class MainScreenView : MonoBehaviour
 {
@@ -46,12 +47,12 @@ public class MainScreenView : MonoBehaviour
 
     public void SetStats(int logsPerClick, int dropChance)
     {
-        _statsText.text = $"Logs per click {logsPerClick}     Drop chance {dropChance}%";
+        _statsText.text = $"{logsPerClick} {TextUtils.LogSprite} per click     Drop chance {dropChance}%";
     }
 
     public void SetProgress(int logs, int goal, bool goalReached)
     {
         _playAgainButton.gameObject.SetActive(goalReached);
-        _logsText.text = $"{logs} / {goal} <sprite=\"logs\" index=0>";
+        _logsText.text = $"{logs} / {goal} {TextUtils.LogSprite}";
     }
 }

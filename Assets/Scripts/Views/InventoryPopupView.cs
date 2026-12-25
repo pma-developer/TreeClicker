@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 public class InventoryPopupView : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class InventoryPopupView : MonoBehaviour
     [SerializeField] private Button _sellAllButton;
     [SerializeField] private InventoryDetailsView _details;
     [SerializeField] private TMP_Text _equipLabel;
+    [SerializeField] private TMP_Text _sellLabel;
     [SerializeField] private TMP_Text _sellAllLabel;
 
     private InventorySlotView[] _slots;
@@ -38,7 +40,7 @@ public class InventoryPopupView : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             slots[i] = Instantiate(_slotPrefab, parent);
-            slots[i].Initialize(i, index => SlotClicked?.Invoke(index, equipped));
+            slots[i].Initialize(i, equipped, index => SlotClicked?.Invoke(index, equipped));
         }
         return slots;
     }
@@ -82,6 +84,7 @@ public class InventoryPopupView : MonoBehaviour
 
         _equipLabel.text = equipped ? "Unequip" : "Equip";
         _equipButton.interactable = canMove;
+        _sellLabel.text = item == null ? "Sell" : $"Sell {item.SellPrice} {TextUtils.LogSprite}";
         _sellButton.interactable = item != null;
         _details.SetItem(item, equipped && !canMove);
     }
@@ -89,7 +92,7 @@ public class InventoryPopupView : MonoBehaviour
     public void SetSellAll(bool hasItems, int payout)
     {
         _sellAllButton.interactable = hasItems;
-        _sellAllLabel.text = $"Sell all   (+{payout} logs)";
+        _sellAllLabel.text = $"Sell all   (+{payout} {TextUtils.LogSprite})";
     }
 
     public void SetItem(int index, ItemConfig item) => _slots[index].SetItem(item);

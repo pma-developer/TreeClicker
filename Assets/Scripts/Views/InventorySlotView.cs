@@ -8,6 +8,8 @@ using Utils;
 [RequireComponent(typeof(Outline))]
 public class InventorySlotView : MonoBehaviour, IPointerClickHandler
 {
+    [SerializeField] private Image _background;
+    [SerializeField] private Sprite _equipmentBackground;
     [SerializeField] private Image _icon;
     [SerializeField] private TMP_Text _label;
 
@@ -15,11 +17,13 @@ public class InventorySlotView : MonoBehaviour, IPointerClickHandler
     private int _index;
     private Action<int> _onClicked;
 
-    public void Initialize(int index, Action<int> onClicked)
+    public void Initialize(int index, bool equipped, Action<int> onClicked)
     {
         _index = index;
         _onClicked = onClicked;
         _outline = GetComponent<Outline>();
+        if (equipped)
+            _background.sprite = _equipmentBackground;
     }
 
     public void OnPointerClick(PointerEventData eventData)

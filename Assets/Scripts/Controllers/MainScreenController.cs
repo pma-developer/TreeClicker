@@ -45,7 +45,7 @@ namespace Controllers
         private void ShowDrop(ItemId id)
         {
             var item = _itemsConfig.GetItem(id);
-            _floatingText.ShowNotification($"{item.Rarity} {item.DisplayName} found!");
+            _floatingText.ShowNotification($"{TextUtils.FormatRarity(item.Rarity)} {item.DisplayName} found!");
         }
 
         public void Dispose()

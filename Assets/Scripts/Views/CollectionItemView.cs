@@ -20,6 +20,6 @@ public class CollectionItemView : MonoBehaviour
         _rarity.color = item.Rarity.LabelColor();
 
         _bonus.text = TextUtils.FormatItemBonus(item);
-        _sellPrice.text = $"Sell price\n{item.SellPrice} logs";
+        _sellPrice.text = $"Sell price\n{item.SellPrice} {TextUtils.LogSprite}";
     }
 }
