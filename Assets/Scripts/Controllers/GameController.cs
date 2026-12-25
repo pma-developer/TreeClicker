@@ -43,7 +43,7 @@ namespace Controllers
             _mainScreenView.PlayAgainClicked += PlayAgain;
         }
 
-        private void ChopTree()
+        private void ChopTree(Vector2 _)
         {
             if (_resources.GoalReached)
                 return;
