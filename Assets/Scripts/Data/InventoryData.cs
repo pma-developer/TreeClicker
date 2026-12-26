@@ -71,14 +71,14 @@ public class InventoryData
 
     public void RemoveSelected()
     {
-        if (SelectedSlot.Value is not { } slot)
+        if (SelectedSlot.Value is not var (index, equipped))
             return;
-
         ClearSelection();
-        if (slot.Equipped)
-            Equipment[slot.Index] = null;
+        
+        if (equipped)
+            Equipment[index] = null;
         else
-            Items[slot.Index] = null;
+            Items[index] = null;
     }
 
     public void ClearItems()

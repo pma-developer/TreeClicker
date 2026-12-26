@@ -48,16 +48,12 @@ namespace Controllers
         private void ChopTree(Vector2 _)
         {
             _resources.Logs.Value += _resources.Stats.Value.LogsPerClick;
-            RollItemDrop();
-        }
 
-        private void RollItemDrop()
-        {
-            if (_inventory.IsFull || Random.Range(0, 100) >= _resources.Stats.Value.DropChance)
-                return;
-
-            var id = _config.Items.GetRandomItemId(_config.RollRarity());
-            _inventory.AddDrop(id);
+            if (!_inventory.IsFull && Random.Range(0, 100) < _resources.Stats.Value.DropChance)
+            {
+                var id = _config.Items.GetRandomItemId(_config.RollRarity());
+                _inventory.AddDrop(id);
+            }
         }
 
         private void Restart()
